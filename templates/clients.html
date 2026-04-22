@@ -1,0 +1,125 @@
+{{define "Client_list"}}
+{{template "html-start"}}
+<header>
+	<h1>Автосервис</h1>
+</header>
+<main>
+<table>
+	{{template "table_head" .Names}}
+	<tbody>
+		{{range .Rows}}
+		<tr>
+			<td><a href="/clients/{{.Id}}"><div>{{.Id}}</div></a></td>
+			<td>{{.FullName}}</td>
+			<td>{{.Phone}}</td>
+			<td>{{.Email}}</td>
+			<td><a href="/client_cars/{{.Id}}">Машины Клиента</a></td>
+		</tr>
+		{{end}}
+	</tbody>
+</table>
+{{template "new_button" "clients"}}
+</main>
+{{template "html-end"}}
+{{end}}
+
+{{define "Client"}}
+{{template "html-start"}}
+{{with $client := index .Rows 0}}
+<header>
+	<h1>Клиент номер {{$client.Id}}</h1>
+</header>
+<main>
+	<h3>ФИО клиента:</h3>
+	<p>{{$client.FullName}}</p>
+	<h3>Номер телефона:</h3>
+	<p>{{$client.Phone}}</p>
+	<h3>Электронная почта:</h3>
+	<p>{{$client.Email}}</p>
+	<h3>Авто клиента:</h3>
+	<a href="/client_cars/{{$client.Id}}">Машины Клиента</a>
+	<h3>Заказы клиента:</h3>
+	<a href="/client_orders/{{$client.Id}}">Заказы Клиента</a>
+	{{template "edit_delete_buttons"}}
+</main>
+{{end}}
+{{template "html-end"}}
+{{end}}
+
+{{define "Client_edit"}}
+{{template "html-start"}}
+
+<header>
+	<h1>Редактировать клиента номер {{(index (index . "main").Rows 0).Id}}</h1>
+</header>
+<main>
+	<form method="POST">
+		<h3>ФИО Клиента:</h3>
+		<input
+			type="text"
+			name="Полное имя"
+			value='{{(index (index . "main").Rows 0).FullName}}'
+			size="40"
+		>
+		<h3>Номер телефона</h3>
+		<input
+			type="tel"
+			name="Номер телефона"
+			value='{{(index (index . "main").Rows 0).Phone}}'
+			size="40"
+		>
+		
+		<h3>Адрес электронной почты</h3>
+		<input
+			type="email"
+			name="Электронная почта"
+			value='{{(index (index . "main").Rows 0).Email}}'
+			size="40"
+		>
+		<button type="submit">Подтвердить изменения</button>
+	</form>
+	
+	
+</main>
+
+{{template "html-end"}}
+{{end}}
+
+{{define "Client_new"}}
+{{template "html-start"}}
+
+<header>
+	<h1>Добавить клиента</h1>
+</header>
+<main>
+	<form method="POST">
+		<h3>ФИО Клиента:</h3>
+		<input
+			type="text"
+			name="Полное имя"
+			placeholder='Иванов Иван Иванович'
+			size="40"
+		>
+		<h3>Номер телефона</h3>
+		<input
+			type="tel"
+			name="Номер телефона"
+			placeholder='89002223355'
+			size="40"
+		>
+		
+		<h3>Адрес электронной почты</h3>
+		<input
+			type="email"
+			name="Электронная почта"
+			placeholder='example@gmail.com'
+			size="40"
+		>
+		<button type="submit">Подтвердить изменения</button>
+	</form>
+	
+	
+</main>
+
+{{template "html-end"}}
+{{end}}

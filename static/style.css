@@ -1,0 +1,264 @@
+/* Базовая разметка */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #2a2a72, #1b1b2f);
+    color: #f5f5f5;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+/* Контейнер страницы */
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(15, 15, 30, 0.9);
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Заголовки */
+h1, h2, h3 {
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+h1 {
+    font-size: 26px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Таблицы (cars, clients) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    background: rgba(10, 10, 25, 0.95);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+thead {
+    background: linear-gradient(90deg, #1f6feb, #58a6ff);
+}
+
+thead th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+}
+
+tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+tbody tr:hover {
+    background: rgba(88, 166, 255, 0.12);
+    transition: background 0.15s ease-out;
+}
+
+td {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #e6e6e6;
+}
+
+/* Карточка клиента (client.html) */
+.client-card {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap: 24px;
+    margin-top: 12px;
+}
+
+.client-info {
+    background: rgba(10, 10, 25, 0.95);
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid rgba(88, 166, 255, 0.25);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.client-info-row {
+    margin-bottom: 10px;
+}
+
+.client-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8b949e;
+    margin-bottom: 2px;
+}
+
+.client-value {
+    font-size: 15px;
+    color: #f0f6fc;
+}
+
+/* Блок «Машины клиента» внутри карточки */
+.client-cars {
+    background: rgba(10, 10, 25, 0.9);
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.client-cars-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #8b949e;
+    margin-bottom: 10px;
+}
+
+/* Кнопки / ссылки-действия */
+.button,
+a.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #238636, #2ea043);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(35, 134, 54, 0.45);
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, filter 0.1s ease-out;
+}
+
+.button:hover,
+a.button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 12px 22px rgba(35, 134, 54, 0.55);
+}
+
+.button:active,
+a.button:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 12px rgba(35, 134, 54, 0.4);
+}
+
+/* Ссылки */
+a {
+    color: #58a6ff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding: 16px;
+    }
+
+    .page {
+        padding: 18px 16px;
+    }
+
+    .client-card {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    td,
+    th {
+        padding: 8px 10px;
+    }
+}
+
+/* Сетка карточек (списки клиентов / машин) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+/* Одна карточка (и клиент, и машина) */
+.card {
+    background: rgba(10, 10, 25, 0.9);
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid rgba(88, 166, 255, 0.35);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s ease-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    background: rgba(15, 23, 42, 0.98);
+    box-shadow: 0 18px 32px rgba(0, 0, 0, 0.7);
+}
+
+/* Заголовок карточки (имя клиента или марка+модель машины) */
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f9fafb;
+}
+
+/* Подзаголовок / второстепенная строка */
+.card-subtitle {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+/* Пары «лейбл–значение» внутри карточки */
+.card-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b7280;
+}
+
+.card-value {
+    font-size: 14px;
+    color: #e5e7eb;
+}
+
+/* Небольшой footer карточки, например, «Машин: 3» или «Владелец: ...» */
+.card-footer {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #9ca3af;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

@@ -1,0 +1,42 @@
+{{define "head"}}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автосервис</title>
+</head>
+{{end}}
+{{define "html-start"}}
+<!DOCTYPE HTML>
+<html lang="ru">
+	{{template "head"}}
+	<body>
+{{end}}
+{{define "html-end"}}
+</body>
+</html>
+{{end}}
+
+{{define "table_head"}}
+<thead>
+    {{range .}}
+    {{if not (is_ignore .)}}
+    <th>{{.}}</th>
+    {{end}}
+    {{end}}
+</thead>
+{{end}}
+
+{{define "edit_delete_buttons"}}
+<form action="edit/" method="GET">
+    <button type="submit">Изменить</button>
+</form>
+<form action="delete" method="POST">
+    <button type="submit">Удалить</button>
+</form>
+{{end}}
+
+{{define "new_button"}}
+<form action="/new/{{.}}" method="GET">
+    <button type="submit">Добавить</button>
+</form>
+{{end}}

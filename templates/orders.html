@@ -1,0 +1,164 @@
+{{define "Order_list"}}
+{{template "html-start"}}
+<header>
+	<h1>Автосервис</h1>
+</header>
+<main>
+<table>
+	<thead>
+		{{range .Names}}
+		{{if not (is_ignore . )}}
+		<th>{{.}}</th>
+		{{end}}
+		{{end}}
+	</thead>
+	<tbody>
+		{{range .Rows}}
+		<tr>
+			<td><a href="/orders/{{.Id}}/"><div>{{.Id}}</div></a></td>
+			<td><a href="/clients/{{.ClientId}}">{{ .ClientName}}</a></td>
+			<td><a href="/client_cars/{{.CarId}}">{{ .CarName}}</a></td>
+			<td><a href="/employees/{{.EmployeeId}}">{{ .EmployeeName}}</a></td>
+			<td>{{.OrderDate}}</td>
+			<td>{{.Status}}</td>
+		</tr>
+		{{end}}
+	</tbody>
+</table>
+{{template "new_button" "orders"}}
+
+</main>
+{{template "html-end"}}
+{{end}}
+
+{{define "Order"}}
+{{template "html-start"}}
+{{with $order := index .Rows 0}}
+<header>
+	<h1>Заказ номер {{$order.Id}}</h1>
+</header>
+<main>
+	<h3>ФИО клиента:</h3>
+	<p><a href="/clients/{{$order.ClientId}}">{{ $order.ClientName}}</a></p>
+	<h3>Автомобиль:</h3>
+	<p><a href="/client_cars/{{$order.CarId}}">{{ $order.CarName}}</a></p>
+	<h3>Сотрудник</h3>
+	<p><a href="/employees/{{$order.EmployeeId}}">{{ $order.EmployeeName}}</a></p>
+	<h3>Дата:</h3>
+	<p>{{$order.OrderDate}}</p>
+	<h3>Статус заказа:</h3>
+	<p>{{$order.Status}}</p>
+	<h3>Услуги в заказе:</h3>
+	<p><a href="/orders/{{$order.Id}}/service/">Услуги в заказе</a></p>
+	{{template "edit_delete_buttons"}}
+	
+</main>
+{{end}}
+{{template "html-end"}}
+{{end}}
+
+{{define "Order_edit"}}
+{{template "html-start"}}
+
+<header>
+	<h1>Редактировать заказ номер {{(index (index . "main").Rows 0).Id}}</h1>
+</header>
+<main>
+	<form method="POST">
+		<h3>ФИО клиента:</h3>
+		<select name="Код клиента">
+			{{range (index . "clients").Rows}}
+			<option value="{{.Id}}">{{.FullName}}</option>
+			{{end}}
+		</select>
+	
+		<h3>Автомобиль:</h3>
+		<select name="Код машины">
+			{{range (index . "cars").Rows}}
+			<option value="{{.Id}}">{{.Brand}} {{.Name}}</option>
+			{{end}}
+		</select>
+	
+		<h3>Сотрудник</h3>
+		<select name="Код сотрудника">
+			{{range (index . "employees").Rows}}
+			<option value="{{.Id}}">{{.FullName}}</option>
+			{{end}}
+		</select>
+	
+		<h3>Дата:</h3>
+		<input
+			type="date"
+			name="Дата"
+			value='{{(index (index . "main").Rows 0).OrderDate}}'
+			size="40"
+		>
+	
+		<h3>Статус заказа:</h3>
+		<select name="Код статуса">
+			{{range (index . "statuses").Rows}}
+			<option value="{{.Id}}">{{.Name}}</option>
+			{{end}}
+		</select>
+	
+		<button type="submit">Подтвердить изменения</button>
+	</form>
+	
+	
+</main>
+
+{{template "html-end"}}
+{{end}}
+
+{{define "Order_new"}}
+{{template "html-start"}}
+
+<header>
+	<h1>Создать заказ</h1>
+</header>
+<main>
+	<form method="post">
+		<h3>ФИО клиента:</h3>
+		<select name="Код клиента">
+			{{range (index . "clients").Rows}}
+			<option value="{{.Id}}">{{.FullName}}</option>
+			{{end}}
+		</select>
+	
+		<h3>Автомобиль:</h3>
+		<select name="Код машины">
+			{{range (index . "cars").Rows}}
+			<option value="{{.Id}}">{{.Brand}} {{.Name}}</option>
+			{{end}}
+		</select>
+	
+		<h3>Сотрудник</h3>
+		<select name="Код сотрудника">
+			{{range (index . "employees").Rows}}
+			<option value="{{.Id}}">{{.FullName}}</option>
+			{{end}}
+		</select>
+	
+		<h3>Дата:</h3>
+		<input
+			type="date"
+			name="Дата"
+			placeholder="Введите дату в формате ДД.ММ.ГГГГ"
+			size="40"
+		>
+	
+		<h3>Статус заказа:</h3>
+		<select name="Код статуса">
+			{{range (index . "statuses").Rows}}
+			<option value="{{.Id}}">{{.Name}}</option>
+			{{end}}
+		</select>
+	
+		<button type="submit">Подтвердить создание</button>
+	</form>
+	
+	
+</main>
+
+{{template "html-end"}}
+{{end}}

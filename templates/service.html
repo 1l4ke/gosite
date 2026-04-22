@@ -1,0 +1,100 @@
+{{define "Service_list"}}
+{{template "html-start"}}
+<header>
+	<h1>Услуги</h1>
+</header>
+<main>
+<table>
+	<thead>
+		{{range .Names}}
+		{{if not (is_ignore . )}}
+		<th>{{.}}</th>
+		{{end}}
+		{{end}}
+	</thead>
+	<tbody>
+		{{range .Rows}}
+		<tr>
+			<td><div>{{.Id}}</div></td>
+            <td><a href="/orders/{{.OrderId}}"><div>{{.OrderId}}</div></a></td>
+			<td>{{ .ServiceName}}</td>
+			<td>{{.ApxTime}}</td>
+			<td>{{.Quantity}}</td>
+			<td>{{.Status}}</td>
+            <td>{{.DateStart}}</td>
+            <td>{{.DateEnd}}</td>
+            <td>{{.Price}}</td>
+		</tr>
+		{{end}}
+	</tbody>
+</table>
+<form action="new" method="GET">
+    <button type="submit">Добавить</button>
+</form>
+
+</main>
+{{template "html-end"}}
+{{end}}
+
+{{define "Service_add"}}
+{{template "html-start"}}
+
+<header>
+	<h1>Добавить услугу заказу {{(index (index . "main").Rows 0).Id}}</h1>
+</header>
+<main>
+	<form method="POST">
+        <h3>Заказ:</h3>
+		<input
+			type="number"
+			name="Код заказа"
+            value='{{(index (index . "main").Rows 0).Id}}'
+			size="40"
+            required
+		>
+		<h3>Услуга:</h3>
+		<select name="Код услуги" required>
+			{{range (index . "service").Rows}}
+			<option value="{{.Id}}">{{.ServiceName}}</option>
+			{{end}}
+		</select>
+	
+		<h3>Количество:</h3>
+		<input
+			type="number"
+			name="Количество"
+			size="40"
+            required
+		>
+        <h3>Статус:</h3>
+        <select name="Код статуса" required>
+			{{range (index . "statuses").Rows}}
+			<option value="{{.Id}}">{{.Name}}</option>
+			{{end}}
+		</select>
+		<h3>Дата Начала:</h3>
+		<input
+			type="date"
+			name="Дата начала выполнения"
+			size="40"
+            required
+		>
+	
+		<h3>Дата Окончания:</h3>
+		<input
+			type="date"
+			name="Дата конца выполнения"
+			size="40"
+            required
+            
+		>
+        
+		
+		<button type="submit">Подтвердить изменения</button>
+	</form>
+	
+	
+</main>
+
+{{template "html-end"}}
+{{end}}

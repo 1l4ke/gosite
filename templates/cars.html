@@ -1,0 +1,188 @@
+{{define "Car_list"}}
+{{template "html-start"}}
+<header>
+	<h1>Автосервис</h1>
+</header>
+<main>
+<table>
+	{{template "table_head" .Names}}
+	<tbody>
+		{{range .Rows}}
+		<tr>
+			<td><a href="/cars/{{.Id}}"><div>{{.Id}}</div></a></td>
+			<td>{{.Brand}}</td>
+			<td>{{.Name}}</td>
+			<td><a href="/clients/{{.OwnerId}}">{{.OwnerName}}</a></td>
+			<td>{{.Vin}}</td>
+			<td>{{.License}}</td>
+			<td>{{.Year}}</td>
+			<td>{{.Mileage}}</td>
+			<td>{{.Transmission}}</td>
+			<td>{{.Privod}}</td>
+			<td>{{.Generation}}</td>
+		</tr>
+		{{end}}
+	</tbody>
+</table>
+{{template "new_button" "cars"}}
+</main>
+{{template "html-end"}}
+{{end}}
+
+{{define "Car"}}
+{{template "html-start"}}
+{{with $car := index .Rows 0}}
+<header>
+    <h1>Автомобиль номер {{.Id}}</h1>
+</header>
+<main>
+    
+    <h3>Модель Машины</h3>
+    <p>{{.Brand}} {{.Name}}</p>
+    <h3>Поколение</h3>
+    <p>{{.Generation}}</p>
+    <h3>Владелец</h3>
+    <p><a href="/clients/{{.OwnerId}}">{{.OwnerName}} ({{.OwnerId}})</a></p>
+    <h3>VIN:</h3>
+    <p>{{.Vin}}</p>
+    <h3>Гос. Номер</h3>
+    <p>{{.License}}</p>
+    <h3>Год выпуска</h3>
+    <p>{{.Year}}</p>
+    <h3>Пробег</h3>
+    <p>{{.Mileage}}</p>
+    <h3>Трансмиссия</h3>
+    <p>{{.Transmission}}</p>
+    <h3>Привод</h3>
+    <p>{{.Privod}}</p>
+	<h3>Заказы по авто:</h3>
+    <p><a href="/car_orders/{{.Id}}">Заказы</a></p>
+    {{end}}
+	{{template "edit_delete_buttons"}}
+</main>
+{{template "html-end"}}
+{{end}}
+
+{{define "Car_edit"}}
+{{template "html-start"}}
+
+<header>
+	<h1>Редактировать машину номер {{(index (index . "main").Rows 0).Id}}</h1>
+</header>
+<main>
+	<form method="POST">
+		<h3>Модель Машины:</h3>
+		<select name="Код машины">
+			{{range (index . "cars").Rows}}
+			<option value="{{.Id}}">{{.Brand}} {{.Name}} {{.Generation}} {{.Transmission}} {{.Privod}} привод</option>
+			{{end}}
+		</select>
+		
+		<h3>Владелец</h3>
+		<select name="Код клиента">
+			{{range (index . "clients").Rows}}
+			<option value="{{.Id}}">{{.FullName}}</option>
+			{{end}}
+		</select>
+
+		<h3>Гос. Номер:</h3>
+		<input
+			type="text"
+			name="Гос. номер"
+			value='{{(index (index . "main").Rows 0).License}}'
+			size="40"
+		>
+
+		<h3>VIN Номер:</h3>
+		<input
+			type="text"
+			name="VIN"
+			value='{{(index (index . "main").Rows 0).VIN}}'
+			size="40"
+		>
+
+		<h3>Год выпуска авто:</h3>
+		<input
+			type="number"
+			name="Год выпуска"
+			value='{{(index (index . "main").Rows 0).Year}}'
+			size="40"
+		>
+	
+		<h3>Пробег:</h3>
+		<input
+			type="number"
+			name="Пробег"
+			value='{{(index (index . "main").Rows 0).Mileage}}'
+			size="40"
+		>
+		<button type="submit">Подтвердить изменения</button>
+	</form>
+	
+	
+</main>
+
+{{template "html-end"}}
+{{end}}
+
+{{define "Car_new"}}
+{{template "html-start"}}
+
+<header>
+	<h1>Добавить новую машину</h1>
+</header>
+<main>
+	<form method="POST">
+		<h3>Модель Машины:</h3>
+		<select name="Код машины">
+			{{range (index . "cars").Rows}}
+			<option value="{{.Id}}">{{.Brand}} {{.Name}} {{.Generation}} {{.Transmission}} {{.Privod}} привод</option>
+			{{end}}
+		</select>
+		
+		<h3>Владелец</h3>
+		<select name="Код клиента">
+			{{range (index . "clients").Rows}}
+			<option value="{{.Id}}">{{.FullName}}</option>
+			{{end}}
+		</select>
+
+		<h3>Гос. Номер:</h3>
+		<input
+			type="text"
+			name="Гос. номер"
+			placeholder='А000АА777'
+			size="40"
+		>
+
+		<h3>VIN Номер:</h3>
+		<input
+			type="text"
+			name="VIN"
+			placeholder='JTDKB20U987654321'
+			size="40"
+		>
+
+		<h3>Год выпуска авто:</h3>
+		<input
+			type="number"
+			name="Год выпуска"
+			placeholder='2020'
+			size="40"
+		>
+	
+		<h3>Пробег:</h3>
+		<input
+			type="number"
+			name="Пробег"
+			placeholder='100000'
+			size="40"
+		>
+		<button type="submit">Подтвердить изменения</button>
+	</form>
+	
+	
+</main>
+
+{{template "html-end"}}
+{{end}}
